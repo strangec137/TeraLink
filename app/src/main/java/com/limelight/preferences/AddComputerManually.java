@@ -26,6 +26,7 @@ import com.limelight.utils.UiHelper;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.limelight.ui.ThemeHelper;
 
 import android.app.Service;
 import android.content.ComponentName;
@@ -269,6 +270,7 @@ public class AddComputerManually extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.apply(this);
         super.onCreate(savedInstanceState);
 
         UiHelper.setLocale(this);

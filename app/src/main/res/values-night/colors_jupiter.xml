@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- JupyterFlash (Jupiter) Dark-Adapted Warm Espresso + Orange Palette -->
+    <color name="jupiter_primary">#FFB68E</color>
+    <color name="jupiter_onPrimary">#562000</color>
+    <color name="jupiter_primaryContainer">#7E3208</color>
+    <color name="jupiter_onPrimaryContainer">#FFDBCA</color>
+
+    <color name="jupiter_secondary">#D8C3B4</color>
+    <color name="jupiter_onSecondary">#3B2E24</color>
+    <color name="jupiter_secondaryContainer">#4A3B30</color>
+    <color name="jupiter_onSecondaryContainer">#F5E0D0</color>
+
+    <color name="jupiter_tertiary">#8FD9A8</color>
+    <color name="jupiter_onTertiary">#00391D</color>
+    <color name="jupiter_tertiaryContainer">#1B5133</color>
+    <color name="jupiter_onTertiaryContainer">#ABF5C3</color>
+
+    <color name="jupiter_error">#FFB4AB</color>
+    <color name="jupiter_onError">#690005</color>
+    <color name="jupiter_errorContainer">#93000A</color>
+    <color name="jupiter_onErrorContainer">#FFDAD6</color>
+
+    <color name="jupiter_background">#1A1410</color>
+    <color name="jupiter_onBackground">#EFE0D6</color>
+    <color name="jupiter_surface">#1A1410</color>
+    <color name="jupiter_onSurface">#EFE0D6</color>
+    <color name="jupiter_surfaceVariant">#362B24</color>
+    <color name="jupiter_onSurfaceVariant">#CEBFB5</color>
+
+    <color name="jupiter_surfaceDim">#1A1410</color>
+    <color name="jupiter_surfaceBright">#3E322A</color>
+    <color name="jupiter_surfaceContainerLowest">#140F0C</color>
+    <color name="jupiter_surfaceContainerLow">#221B16</color>
+    <color name="jupiter_surfaceContainer">#271F1A</color>
+    <color name="jupiter_surfaceContainerHigh">#312822</color>
+    <color name="jupiter_surfaceContainerHighest">#3B312A</color>
+
+    <color name="jupiter_outline">#97897F</color>
+    <color name="jupiter_outlineVariant">#52443C</color>
+
+    <color name="jupiter_inverseSurface">#EFE0D6</color>
+    <color name="jupiter_inverseOnSurface">#2B2118</color>
+    <color name="jupiter_inversePrimary">#C8591A</color>
+    <color name="jupiter_scrim">#000000</color>
+</resources>

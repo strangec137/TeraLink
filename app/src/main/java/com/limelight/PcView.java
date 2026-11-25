@@ -23,6 +23,7 @@ import com.limelight.preferences.StreamSettings;
 import com.limelight.ui.AdapterFragment;
 import com.limelight.ui.AdapterFragmentCallbacks;
 import com.limelight.ui.BottomNavHelper;
+import com.limelight.ui.ThemeHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.HelpLauncher;
 import com.limelight.utils.ServerHelper;
@@ -67,6 +68,7 @@ import javax.microedition.khronos.opengles.GL10;
 public class PcView extends AppCompatActivity implements AdapterFragmentCallbacks {
     private View noPcFoundLayout;
     private AlertDialog activePairingDialog;
+    private String appliedTheme;
     private PcGridAdapter pcGridAdapter;
     private ShortcutHelper shortcutHelper;
     private ComputerManagerService.ComputerManagerBinder managerBinder;
@@ -171,6 +173,7 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        appliedTheme = ThemeHelper.apply(this);
         super.onCreate(savedInstanceState);
 
         // Assume we're in the foreground when created to avoid a race
@@ -295,6 +298,11 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
     @Override
     protected void onResume() {
         super.onResume();
+
+        if (appliedTheme != null && !appliedTheme.equals(ThemeHelper.getCurrentTheme(this))) {
+            recreate();
+            return;
+        }
 
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);

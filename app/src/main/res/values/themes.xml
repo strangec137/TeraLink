@@ -71,4 +71,49 @@
     </style>
 
     <style name="Theme.PadLink.Stream" parent="Theme.PadLink.StreamBase" />
+
+    <style name="Theme.PadLink.Jupiter" parent="Theme.PadLink">
+        <item name="colorPrimary">@color/jupiter_primary</item>
+        <item name="colorOnPrimary">@color/jupiter_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/jupiter_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/jupiter_onPrimaryContainer</item>
+
+        <item name="colorSecondary">@color/jupiter_secondary</item>
+        <item name="colorOnSecondary">@color/jupiter_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/jupiter_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/jupiter_onSecondaryContainer</item>
+
+        <item name="colorTertiary">@color/jupiter_tertiary</item>
+        <item name="colorOnTertiary">@color/jupiter_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/jupiter_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/jupiter_onTertiaryContainer</item>
+
+        <item name="colorError">@color/jupiter_error</item>
+        <item name="colorOnError">@color/jupiter_onError</item>
+        <item name="colorErrorContainer">@color/jupiter_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/jupiter_onErrorContainer</item>
+
+        <item name="android:colorBackground">@color/jupiter_background</item>
+        <item name="colorOnBackground">@color/jupiter_onBackground</item>
+        <item name="colorSurface">@color/jupiter_surface</item>
+        <item name="colorOnSurface">@color/jupiter_onSurface</item>
+        <item name="colorSurfaceVariant">@color/jupiter_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/jupiter_onSurfaceVariant</item>
+
+        <item name="colorSurfaceDim">@color/jupiter_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/jupiter_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/jupiter_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/jupiter_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/jupiter_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/jupiter_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/jupiter_surfaceContainerHighest</item>
+
+        <item name="colorOutline">@color/jupiter_outline</item>
+        <item name="colorOutlineVariant">@color/jupiter_outlineVariant</item>
+
+        <item name="colorSurfaceInverse">@color/jupiter_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/jupiter_inverseOnSurface</item>
+        <item name="colorPrimaryInverse">@color/jupiter_inversePrimary</item>
+        <item name="scrimBackground">@color/jupiter_scrim</item>
+    </style>
 </resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- JupyterFlash (Jupiter) Light Palette (from JupyterFlash DESIGN.md + ui.rs) -->
+    <color name="jupiter_primary">#C8591A</color>
+    <color name="jupiter_onPrimary">#FFFFFF</color>
+    <color name="jupiter_primaryContainer">#F6DCCB</color>
+    <color name="jupiter_onPrimaryContainer">#A94812</color>
+
+    <color name="jupiter_secondary">#6F625A</color>
+    <color name="jupiter_onSecondary">#FFFFFF</color>
+    <color name="jupiter_secondaryContainer">#EFE3D6</color>
+    <color name="jupiter_onSecondaryContainer">#2B2118</color>
+
+    <color name="jupiter_tertiary">#2E7D4F</color>
+    <color name="jupiter_onTertiary">#FFFFFF</color>
+    <color name="jupiter_tertiaryContainer">#D4EBDC</color>
+    <color name="jupiter_onTertiaryContainer">#1B4D30</color>
+
+    <color name="jupiter_error">#B3261E</color>
+    <color name="jupiter_onError">#FFFFFF</color>
+    <color name="jupiter_errorContainer">#F9DEDC</color>
+    <color name="jupiter_onErrorContainer">#410E0B</color>
+
+    <color name="jupiter_background">#FBF5EC</color>
+    <color name="jupiter_onBackground">#2B2118</color>
+    <color name="jupiter_surface">#FBF5EC</color>
+    <color name="jupiter_onSurface">#2B2118</color>
+    <color name="jupiter_surfaceVariant">#F2E9DF</color>
+    <color name="jupiter_onSurfaceVariant">#6F625A</color>
+
+    <color name="jupiter_surfaceDim">#EADFD3</color>
+    <color name="jupiter_surfaceBright">#FFFDF9</color>
+    <color name="jupiter_surfaceContainerLowest">#FFFFFF</color>
+    <color name="jupiter_surfaceContainerLow">#FFFDF9</color>
+    <color name="jupiter_surfaceContainer">#F7EFE5</color>
+    <color name="jupiter_surfaceContainerHigh">#F1E6DA</color>
+    <color name="jupiter_surfaceContainerHighest">#EADFD3</color>
+
+    <color name="jupiter_outline">#8C7D72</color>
+    <color name="jupiter_outlineVariant">#EADFD3</color>
+
+    <color name="jupiter_inverseSurface">#2B2118</color>
+    <color name="jupiter_inverseOnSurface">#FBF5EC</color>
+    <color name="jupiter_inversePrimary">#FFB68E</color>
+    <color name="jupiter_scrim">#000000</color>
+</resources>

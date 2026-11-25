@@ -375,4 +375,10 @@
     <string name="osk_layer_fn">F1–12</string>
     <string name="osk_layer_abc">ABC</string>
     <string name="osk_resize_desc">Resize keyboard</string>
+
+    <!-- App Theme Switcher -->
+    <string name="title_app_theme">App theme</string>
+    <string name="summary_app_theme">Switch between Forest olive and JupyterFlash palettes</string>
+    <string name="app_theme_olive">Forest olive</string>
+    <string name="app_theme_jupiter">JupyterFlash</string>
 </resources>

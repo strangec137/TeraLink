@@ -16,6 +16,7 @@ import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.ui.AdapterFragment;
 import com.limelight.ui.AdapterFragmentCallbacks;
 import com.limelight.ui.BottomNavHelper;
+import com.limelight.ui.ThemeHelper;
 import com.limelight.utils.CacheHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.ServerHelper;
@@ -53,6 +54,7 @@ import org.xmlpull.v1.XmlPullParserException;
 
 public class AppView extends AppCompatActivity implements AdapterFragmentCallbacks {
     private AppGridAdapter appGridAdapter;
+    private String appliedTheme;
     private String uuidString;
     private ShortcutHelper shortcutHelper;
 
@@ -283,6 +285,7 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        appliedTheme = ThemeHelper.apply(this);
         super.onCreate(savedInstanceState);
 
         // Assume we're in the foreground when created to avoid a race
@@ -431,6 +434,11 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
     @Override
     protected void onResume() {
         super.onResume();
+
+        if (appliedTheme != null && !appliedTheme.equals(ThemeHelper.getCurrentTheme(this))) {
+            recreate();
+            return;
+        }
 
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);

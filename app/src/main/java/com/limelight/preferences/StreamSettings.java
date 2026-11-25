@@ -32,6 +32,7 @@ import com.limelight.PcView;
 import com.limelight.R;
 import com.limelight.binding.video.MediaCodecHelper;
 import com.limelight.ui.BottomNavHelper;
+import com.limelight.ui.ThemeHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.UiHelper;
 
@@ -41,6 +42,7 @@ import java.util.Arrays;
 public class StreamSettings extends Activity {
     private PreferenceConfiguration previousPrefs;
     private int previousDisplayPixelCount;
+    private String appliedTheme;
 
     // HACK for Android 9
     static DisplayCutout displayCutoutP;
@@ -57,6 +59,7 @@ public class StreamSettings extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        appliedTheme = ThemeHelper.apply(this);
         super.onCreate(savedInstanceState);
 
         previousPrefs = PreferenceConfiguration.readPreferences(this);
@@ -73,6 +76,10 @@ public class StreamSettings extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (appliedTheme != null && !appliedTheme.equals(ThemeHelper.getCurrentTheme(this))) {
+            recreate();
+            return;
+        }
         BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
     }
 
@@ -285,6 +292,26 @@ public class StreamSettings extends Activity {
 
             addPreferencesFromResource(R.xml.preferences);
             PreferenceScreen screen = getPreferenceScreen();
+
+            Preference themePref = findPreference(com.limelight.ui.ThemeHelper.PREF_APP_THEME);
+            if (themePref != null) {
+                themePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+                    @Override
+                    public boolean onPreferenceChange(Preference preference, Object newValue) {
+                        if (getActivity() != null) {
+                            getActivity().getWindow().getDecorView().post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    if (getActivity() != null && !getActivity().isFinishing()) {
+                                        getActivity().recreate();
+                                    }
+                                }
+                            });
+                        }
+                        return true;
+                    }
+                });
+            }
 
             Preference creditsPref = findPreference("pref_credits");
             if (creditsPref != null) {

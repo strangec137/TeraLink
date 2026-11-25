@@ -137,4 +137,13 @@
         <item>right</item>
         <item>left</item>
     </string-array>
+
+    <string-array name="app_theme_names">
+        <item>@string/app_theme_olive</item>
+        <item>@string/app_theme_jupiter</item>
+    </string-array>
+    <string-array name="app_theme_values" translatable="false">
+        <item>olive</item>
+        <item>jupiter</item>
+    </string-array>
 </resources>
