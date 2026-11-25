@@ -29,6 +29,7 @@ import com.limelight.nvstream.input.MouseButtonPacket;
 import com.limelight.nvstream.jni.MoonBridge;
 import com.limelight.preferences.GlPreferences;
 import com.limelight.preferences.PreferenceConfiguration;
+import com.limelight.ui.FloatingKeyboardOverlay;
 import com.limelight.ui.GameGestures;
 import com.limelight.ui.StreamView;
 import com.limelight.utils.Dialog;
@@ -117,6 +118,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     private ControllerHandler controllerHandler;
     private KeyboardTranslator keyboardTranslator;
     private VirtualController virtualController;
+    private FloatingKeyboardOverlay floatingKeyboardOverlay;
 
     private PreferenceConfiguration prefConfig;
     private SharedPreferences tombstonePrefs;
@@ -245,6 +247,26 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         streamView.setOnGenericMotionListener(this);
         streamView.setOnKeyListener(this);
         streamView.setInputCallbacks(this);
+
+        floatingKeyboardOverlay = new FloatingKeyboardOverlay(
+                this,
+                (FrameLayout) streamView.getParent(),
+                new FloatingKeyboardOverlay.KeySender() {
+                    @Override
+                    public void sendKey(int androidKeyCode, boolean down, byte extraModifiers) {
+                        if (conn == null || keyboardTranslator == null || !grabbedInput) {
+                            return;
+                        }
+                        short translated = keyboardTranslator.translate(androidKeyCode, -1);
+                        if (translated == 0) {
+                            return;
+                        }
+                        byte mods = (byte) (getModifierState(androidKeyCode) | extraModifiers);
+                        conn.sendKeyboardInput(translated,
+                                down ? KeyboardPacket.KEY_DOWN : KeyboardPacket.KEY_UP,
+                                mods, (byte) 0);
+                    }
+                });
 
         // Listen for touch events on the background touch view to enable trackpad mode
         // to work on areas outside of the StreamView itself. We use a separate View
@@ -757,6 +779,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
         if (!hasFocus) {
             cancelAllNativeTouches();
+            if (floatingKeyboardOverlay != null) {
+                floatingKeyboardOverlay.releaseAllKeys();
+            }
         }
     }
 
@@ -1069,11 +1094,17 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         inputCaptureProvider.destroy();
 
         cancelAllNativeTouches();
+        if (floatingKeyboardOverlay != null) {
+            floatingKeyboardOverlay.releaseAllKeys();
+        }
     }
 
     @Override
     protected void onPause() {
         cancelAllNativeTouches();
+        if (floatingKeyboardOverlay != null) {
+            floatingKeyboardOverlay.releaseAllKeys();
+        }
 
         if (isFinishing()) {
             // Stop any further input device notifications before we lose focus (and pointer capture)
@@ -1094,6 +1125,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
         SpinnerDialog.closeDialogs(this);
         Dialog.closeDialogs();
+
+        if (floatingKeyboardOverlay != null) {
+            floatingKeyboardOverlay.releaseAllKeys();
+        }
 
         if (virtualController != null) {
             virtualController.hide();
@@ -2350,6 +2385,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                     spinner.dismiss();
                     spinner = null;
                 }
+                if (floatingKeyboardOverlay != null) {
+                    floatingKeyboardOverlay.hideOnStreamEnd();
+                }
 
                 if (!displayedFailureDialog) {
                     displayedFailureDialog = true;
@@ -2395,6 +2433,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
                 // Ungrab input
                 setInputGrabState(false);
+
+                if (floatingKeyboardOverlay != null) {
+                    floatingKeyboardOverlay.hideOnStreamEnd();
+                }
 
                 if (!displayedFailureDialog) {
                     displayedFailureDialog = true;
@@ -2498,6 +2540,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 if (spinner != null) {
                     spinner.dismiss();
                     spinner = null;
+                }
+                if (floatingKeyboardOverlay != null) {
+                    floatingKeyboardOverlay.hideOnStreamEnd();
                 }
 
                 connected = true;

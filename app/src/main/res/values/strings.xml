@@ -367,4 +367,12 @@
     <string name="nav_tab_apps">Apps</string>
     <string name="nav_tab_settings">Settings</string>
     <string name="nav_pick_pc_first">Pick a PC first</string>
+
+    <!-- Floating Keyboard Overlay -->
+    <string name="osk_handle_desc">Toggle floating keyboard</string>
+    <string name="osk_title">Keyboard</string>
+    <string name="osk_close_desc">Close keyboard</string>
+    <string name="osk_layer_fn">F1–12</string>
+    <string name="osk_layer_abc">ABC</string>
+    <string name="osk_resize_desc">Resize keyboard</string>
 </resources>
