@@ -28,7 +28,10 @@ import com.limelight.utils.ServerHelper;
 import com.limelight.utils.ShortcutHelper;
 import com.limelight.utils.UiHelper;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import android.app.ActivityManager;
 import android.app.Service;
@@ -62,6 +65,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 public class PcView extends AppCompatActivity implements AdapterFragmentCallbacks {
     private View noPcFoundLayout;
+    private AlertDialog activePairingDialog;
     private PcGridAdapter pcGridAdapter;
     private ShortcutHelper shortcutHelper;
     private ComputerManagerService.ComputerManagerBinder managerBinder;
@@ -310,6 +314,9 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
         super.onStop();
 
         Dialog.closeDialogs();
+        if (activePairingDialog != null && activePairingDialog.isShowing()) {
+            activePairingDialog.dismiss();
+        }
     }
 
     @Override
@@ -411,10 +418,38 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
                     else {
                         final String pinStr = PairingManager.generatePinString();
 
-                        // Spin the dialog off in a thread because it blocks
-                        Dialog.displayDialog(PcView.this, getResources().getString(R.string.pair_pairing_title),
-                                getResources().getString(R.string.pair_pairing_msg)+" "+pinStr+"\n\n"+
-                                getResources().getString(R.string.pair_pairing_help), false);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (isFinishing()) {
+                                    return;
+                                }
+                                if (activePairingDialog != null && activePairingDialog.isShowing()) {
+                                    activePairingDialog.dismiss();
+                                }
+                                View dialogView = getLayoutInflater().inflate(R.layout.dialog_pairing, null);
+                                android.widget.TextView titleView = dialogView.findViewById(R.id.pairing_title);
+                                titleView.setText(getString(R.string.pair_dialog_title, computer.name));
+                                int[] pinIds = { R.id.pin_digit_1, R.id.pin_digit_2, R.id.pin_digit_3, R.id.pin_digit_4 };
+                                for (int idx = 0; idx < pinIds.length && idx < pinStr.length(); idx++) {
+                                    android.widget.TextView digitView = dialogView.findViewById(pinIds[idx]);
+                                    digitView.setText(String.valueOf(pinStr.charAt(idx)));
+                                }
+                                activePairingDialog = new MaterialAlertDialogBuilder(PcView.this)
+                                        .setView(dialogView)
+                                        .setCancelable(false)
+                                        .create();
+                                dialogView.findViewById(R.id.pairing_cancel_btn).setOnClickListener(new OnClickListener() {
+                                    @Override
+                                    public void onClick(View v) {
+                                        if (activePairingDialog != null && activePairingDialog.isShowing()) {
+                                            activePairingDialog.dismiss();
+                                        }
+                                    }
+                                });
+                                activePairingDialog.show();
+                            }
+                        });
 
                         PairingManager pm = httpConn.getPairingManager();
 
@@ -460,12 +495,18 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
                 }
 
                 Dialog.closeDialogs();
+        if (activePairingDialog != null && activePairingDialog.isShowing()) {
+            activePairingDialog.dismiss();
+        }
 
                 final String toastMessage = message;
                 final boolean toastSuccess = success;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        if (activePairingDialog != null && activePairingDialog.isShowing()) {
+                            activePairingDialog.dismiss();
+                        }
                         if (toastMessage != null) {
                             Toast.makeText(PcView.this, toastMessage, Toast.LENGTH_LONG).show();
                         }

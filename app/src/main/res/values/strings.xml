@@ -349,4 +349,9 @@
     <string name="pc_status_offline">Offline</string>
     <string name="pc_status_checking">Checking…</string>
     <string name="pc_open_settings">Open settings</string>
+
+    <!-- Pairing M3 Dialog strings -->
+    <string name="pair_dialog_title">Pair with %s</string>
+    <string name="pair_dialog_subtitle">Enter this PIN in the PC\'s Sunshine page, PIN tab</string>
+    <string name="pair_dialog_waiting">Waiting for host confirmation…</string>
 </resources>
