@@ -1,11 +1,16 @@
 package com.limelight.grid;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
+
+import com.google.android.material.card.MaterialCardView;
 import com.limelight.PcView;
 import com.limelight.R;
 import com.limelight.nvstream.http.ComputerDetails;
@@ -48,46 +53,94 @@ public class PcGridAdapter extends GenericGridAdapter<PcView.ComputerObject> {
         return itemList.remove(computer);
     }
 
+    private int resolveThemeColor(int attr) {
+        TypedValue tv = new TypedValue();
+        context.getTheme().resolveAttribute(attr, tv, true);
+        return tv.data;
+    }
+
     @Override
     public void populateView(View parentView, ImageView imgView, ProgressBar prgView, TextView txtView, ImageView overlayView, PcView.ComputerObject obj) {
-        imgView.setImageResource(R.drawable.ic_computer);
-        if (obj.details.state == ComputerDetails.State.ONLINE) {
-            imgView.setAlpha(1.0f);
-        }
-        else {
-            imgView.setAlpha(0.4f);
-        }
+        MaterialCardView card = parentView.findViewById(R.id.pc_card);
+        View iconBg = parentView.findViewById(R.id.pc_icon_bg);
+        TextView addressView = parentView.findViewById(R.id.pc_address_text);
+        TextView badgeView = parentView.findViewById(R.id.pc_status_badge);
 
-        if (obj.details.state == ComputerDetails.State.UNKNOWN) {
-            prgView.setVisibility(View.VISIBLE);
-        }
-        else {
-            prgView.setVisibility(View.INVISIBLE);
-        }
-
+        imgView.setImageResource(R.drawable.ic_m3_computer);
         txtView.setText(obj.details.name);
-        if (obj.details.state == ComputerDetails.State.ONLINE) {
-            txtView.setAlpha(1.0f);
-        }
-        else {
-            txtView.setAlpha(0.4f);
+
+        if (addressView != null) {
+            if (obj.details.activeAddress != null && obj.details.activeAddress.address != null) {
+                addressView.setText(obj.details.activeAddress.address);
+                addressView.setVisibility(View.VISIBLE);
+            } else if (obj.details.localAddress != null && obj.details.localAddress.address != null) {
+                addressView.setText(obj.details.localAddress.address);
+                addressView.setVisibility(View.VISIBLE);
+            } else {
+                addressView.setVisibility(View.GONE);
+            }
         }
 
-        if (obj.details.state == ComputerDetails.State.OFFLINE) {
-            overlayView.setImageResource(R.drawable.ic_pc_offline);
-            overlayView.setAlpha(0.4f);
-            overlayView.setVisibility(View.VISIBLE);
+        boolean isOnline = obj.details.state == ComputerDetails.State.ONLINE;
+        boolean isUnknown = obj.details.state == ComputerDetails.State.UNKNOWN;
+
+        if (isUnknown) {
+            prgView.setVisibility(View.VISIBLE);
+            imgView.setVisibility(View.INVISIBLE);
+        } else {
+            prgView.setVisibility(View.INVISIBLE);
+            imgView.setVisibility(View.VISIBLE);
         }
-        // We must check if the status is exactly online and unpaired
-        // to avoid colliding with the loading spinner when status is unknown
-        else if (obj.details.state == ComputerDetails.State.ONLINE &&
-                obj.details.pairState == PairingManager.PairState.NOT_PAIRED) {
-            overlayView.setImageResource(R.drawable.ic_lock);
-            overlayView.setAlpha(1.0f);
+
+        if (isOnline) {
+            imgView.setAlpha(1.0f);
+            txtView.setAlpha(1.0f);
+            if (card != null) {
+                card.setCardBackgroundColor(resolveThemeColor(com.google.android.material.R.attr.colorSurfaceContainerHighest));
+                card.setStrokeWidth(0);
+            }
+            if (iconBg != null) {
+                iconBg.setBackgroundTintList(ColorStateList.valueOf(
+                        resolveThemeColor(com.google.android.material.R.attr.colorSurfaceContainerLow)));
+            }
+            overlayView.setImageResource(R.drawable.pc_status_dot_online);
             overlayView.setVisibility(View.VISIBLE);
-        }
-        else {
-            overlayView.setVisibility(View.GONE);
+
+            if (badgeView != null) {
+                if (obj.details.pairState == PairingManager.PairState.PAIRED) {
+                    badgeView.setText(R.string.pc_status_paired);
+                    badgeView.setBackgroundTintList(ColorStateList.valueOf(
+                            ContextCompat.getColor(context, R.color.padlink_successContainer)));
+                    badgeView.setTextColor(ContextCompat.getColor(context, R.color.padlink_onSuccessContainer));
+                } else {
+                    badgeView.setText(R.string.pc_status_needs_pairing);
+                    badgeView.setBackgroundTintList(ColorStateList.valueOf(
+                            resolveThemeColor(com.google.android.material.R.attr.colorPrimaryContainer)));
+                    badgeView.setTextColor(resolveThemeColor(com.google.android.material.R.attr.colorOnPrimaryContainer));
+                }
+            }
+        } else {
+            imgView.setAlpha(0.5f);
+            txtView.setAlpha(0.75f);
+            if (card != null) {
+                card.setCardBackgroundColor(resolveThemeColor(com.google.android.material.R.attr.colorSurface));
+                card.setStrokeWidth((int) TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_DIP, 1, context.getResources().getDisplayMetrics()));
+                card.setStrokeColor(resolveThemeColor(com.google.android.material.R.attr.colorOutlineVariant));
+            }
+            if (iconBg != null) {
+                iconBg.setBackgroundTintList(ColorStateList.valueOf(
+                        resolveThemeColor(com.google.android.material.R.attr.colorSurfaceContainer)));
+            }
+            overlayView.setImageResource(R.drawable.pc_status_dot_offline);
+            overlayView.setVisibility(isUnknown ? View.GONE : View.VISIBLE);
+
+            if (badgeView != null) {
+                badgeView.setText(isUnknown ? R.string.pc_status_checking : R.string.pc_status_offline);
+                badgeView.setBackgroundTintList(ColorStateList.valueOf(
+                        resolveThemeColor(com.google.android.material.R.attr.colorSurfaceContainerHigh)));
+                badgeView.setTextColor(resolveThemeColor(com.google.android.material.R.attr.colorOnSurfaceVariant));
+            }
         }
     }
 }

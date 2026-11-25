@@ -339,4 +339,14 @@
     <string name="credits_license_url">https://www.gnu.org/licenses/gpl-3.0.html</string>
     <!-- TODO: Replace with TerraLink fork repository URL when published -->
     <string name="credits_fork_repo_todo">TODO: Fork repository URL not yet set</string>
+
+    <!-- PC List & Add PC M3 strings -->
+    <string name="pc_list_subheader">Discovered on Wi-Fi</string>
+    <string name="pc_list_scan_subtitle">Ensure Sunshine is active on your PC and connected to the same local network.</string>
+    <string name="pc_list_add_pc">Add PC</string>
+    <string name="pc_status_paired">Paired</string>
+    <string name="pc_status_needs_pairing">Needs pairing</string>
+    <string name="pc_status_offline">Offline</string>
+    <string name="pc_status_checking">Checking…</string>
+    <string name="pc_open_settings">Open settings</string>
 </resources>
