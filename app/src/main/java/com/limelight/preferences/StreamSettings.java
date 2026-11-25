@@ -31,6 +31,7 @@ import com.limelight.LimeLog;
 import com.limelight.PcView;
 import com.limelight.R;
 import com.limelight.binding.video.MediaCodecHelper;
+import com.limelight.ui.BottomNavHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.UiHelper;
 
@@ -65,6 +66,14 @@ public class StreamSettings extends Activity {
         setContentView(R.layout.activity_stream_settings);
 
         UiHelper.notifyNewRootView(this);
+
+        BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
     }
 
     @Override

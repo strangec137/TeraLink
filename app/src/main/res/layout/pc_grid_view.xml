@@ -9,7 +9,6 @@
     android:focusableInTouchMode="true"
     android:horizontalSpacing="12dp"
     android:listSelector="@android:color/transparent"
-    android:nextFocusLeft="@id/settingsButton"
     android:numColumns="auto_fit"
     android:paddingHorizontal="16dp"
     android:paddingTop="4dp"

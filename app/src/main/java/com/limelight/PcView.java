@@ -22,6 +22,7 @@ import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.preferences.StreamSettings;
 import com.limelight.ui.AdapterFragment;
 import com.limelight.ui.AdapterFragmentCallbacks;
+import com.limelight.ui.BottomNavHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.HelpLauncher;
 import com.limelight.utils.ServerHelper;
@@ -142,15 +143,8 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
         pcGridAdapter.updateLayoutWithPreferences(this, PreferenceConfiguration.readPreferences(this));
 
         // Setup the list view
-        ImageButton settingsButton = findViewById(R.id.settingsButton);
         View addComputerButton = findViewById(R.id.manuallyAddPc);
 
-        settingsButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(PcView.this, StreamSettings.class));
-            }
-        });
         addComputerButton.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -158,6 +152,8 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
                 startActivity(i);
             }
         });
+
+        BottomNavHelper.setup(this, findViewById(R.id.pcFragmentContainer), R.id.nav_pcs, managerBinder);
 
         getFragmentManager().beginTransaction()
             .replace(R.id.pcFragmentContainer, new AdapterFragment())
@@ -291,11 +287,27 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
 
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);
+
+        BottomNavHelper.setup(this, findViewById(R.id.pcFragmentContainer), R.id.nav_pcs, managerBinder);
+        if (getIntent() != null && getIntent().getBooleanExtra(BottomNavHelper.EXTRA_PICK_PC_HINT, false)) {
+            getIntent().removeExtra(BottomNavHelper.EXTRA_PICK_PC_HINT);
+            View anchor = findViewById(R.id.pcFragmentContainer);
+            if (anchor != null) {
+                com.google.android.material.snackbar.Snackbar.make(anchor, R.string.nav_pick_pc_first,
+                        com.google.android.material.snackbar.Snackbar.LENGTH_SHORT).show();
+            }
+        }
 
         inForeground = true;
         startComputerUpdates();

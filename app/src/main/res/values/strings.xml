@@ -361,4 +361,10 @@
     <string name="app_detail_refresh">Refresh</string>
     <string name="app_detail_status_online">Connected</string>
     <string name="app_detail_no_desktop">No apps available yet</string>
+
+    <!-- Bottom Navigation Bar -->
+    <string name="nav_tab_pcs">PCs</string>
+    <string name="nav_tab_apps">Apps</string>
+    <string name="nav_tab_settings">Settings</string>
+    <string name="nav_pick_pc_first">Pick a PC first</string>
 </resources>

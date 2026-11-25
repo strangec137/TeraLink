@@ -15,6 +15,7 @@ import com.limelight.nvstream.http.PairingManager;
 import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.ui.AdapterFragment;
 import com.limelight.ui.AdapterFragmentCallbacks;
+import com.limelight.ui.BottomNavHelper;
 import com.limelight.utils.CacheHelper;
 import com.limelight.utils.Dialog;
 import com.limelight.utils.ServerHelper;
@@ -315,6 +316,9 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
         setTitle(computerName);
         label.setText(computerName);
 
+        BottomNavHelper.saveLastPc(this, uuidString, computerName);
+        BottomNavHelper.setup(this, findViewById(R.id.appFragmentContainer), R.id.nav_apps, managerBinder);
+
         findViewById(R.id.app_back_button).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -430,6 +434,8 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
 
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);
+
+        BottomNavHelper.setup(this, findViewById(R.id.appFragmentContainer), R.id.nav_apps, managerBinder);
 
         inForeground = true;
         startComputerUpdates();
