@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PadLink Material 3 Dark Palette (from padlink_design_system.md, dark-adapted tertiaryContainer) -->
+    <color name="md_theme_primary">#B3CFA1</color>
+    <color name="md_theme_onPrimary">#304624</color>
+    <color name="md_theme_primaryContainer">#415934</color>
+    <color name="md_theme_onPrimaryContainer">#D0ECBC</color>
+
+    <color name="md_theme_secondary">#BDCBB0</color>
+    <color name="md_theme_onSecondary">#37442F</color>
+    <color name="md_theme_secondaryContainer">#333F2B</color>
+    <color name="md_theme_onSecondaryContainer">#B5C4A9</color>
+
+    <color name="md_theme_tertiary">#FFCDDB</color>
+    <color name="md_theme_onTertiary">#69414E</color>
+    <color name="md_theme_tertiaryContainer">#633B48</color>
+    <color name="md_theme_onTertiaryContainer">#FFD9E3</color>
+
+    <color name="md_theme_error">#F97758</color>
+    <color name="md_theme_onError">#450900</color>
+    <color name="md_theme_errorContainer">#85230A</color>
+    <color name="md_theme_onErrorContainer">#FF9B82</color>
+
+    <color name="md_theme_background">#0D0F0A</color>
+    <color name="md_theme_onBackground">#E3E7D8</color>
+    <color name="md_theme_surface">#0D0F0A</color>
+    <color name="md_theme_onSurface">#E3E7D8</color>
+    <color name="md_theme_surfaceVariant">#23271D</color>
+    <color name="md_theme_onSurfaceVariant">#A8AD9F</color>
+
+    <color name="md_theme_surfaceDim">#0D0F0A</color>
+    <color name="md_theme_surfaceBright">#292E23</color>
+    <color name="md_theme_surfaceContainerLowest">#000000</color>
+    <color name="md_theme_surfaceContainerLow">#11140E</color>
+    <color name="md_theme_surfaceContainer">#171B13</color>
+    <color name="md_theme_surfaceContainerHigh">#1D2118</color>
+    <color name="md_theme_surfaceContainerHighest">#23271D</color>
+
+    <color name="md_theme_outline">#72776A</color>
+    <color name="md_theme_outlineVariant">#454A3E</color>
+
+    <color name="md_theme_inverseSurface">#F9FAF1</color>
+    <color name="md_theme_inverseOnSurface">#54564F</color>
+    <color name="md_theme_inversePrimary">#4E6640</color>
+    <color name="md_theme_scrim">#000000</color>
+
+    <!-- Custom semantic status colors (not part of standard M3 ColorScheme) -->
+    <color name="padlink_success">#22C55E</color>
+    <color name="padlink_onSuccess">#002109</color>
+    <color name="padlink_successContainer">#24421A</color>
+    <color name="padlink_onSuccessContainer">#C9EDB2</color>
+</resources>

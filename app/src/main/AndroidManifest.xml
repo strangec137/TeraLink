@@ -43,6 +43,7 @@
         android:required="false"/>
 
     <application
+        android:name=".PadLinkApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/backup_rules_s"
@@ -55,7 +56,7 @@
         android:gwpAsanMode="always"
         android:localeConfig="@xml/locales_config"
         android:enableOnBackInvokedCallback="false"
-        android:theme="@style/AppTheme">
+        android:theme="@style/Theme.PadLink">
 
         <provider
             android:name=".PosterContentProvider"
@@ -152,7 +153,7 @@
             android:enableOnBackInvokedCallback="false"
             android:launchMode="singleTask"
             android:excludeFromRecents="true"
-            android:theme="@style/StreamTheme"
+            android:theme="@style/Theme.PadLink.Stream"
             android:preferMinimalPostProcessing="true">
 
             <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
