@@ -26,6 +26,22 @@ public class CreditsActivity extends AppCompatActivity {
         TextView versionText = findViewById(R.id.credits_version_text);
         versionText.setText(getString(R.string.credits_version_format, BuildConfig.VERSION_NAME));
 
+        View.OnClickListener openInstagram = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_built_by_instagram_url));
+            }
+        };
+        findViewById(R.id.credits_instagram_link).setOnClickListener(openInstagram);
+        findViewById(R.id.credits_bug_report_btn).setOnClickListener(openInstagram);
+
+        findViewById(R.id.credits_github_link).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_built_by_github_url));
+            }
+        });
+
         findViewById(R.id.credits_moonlight_link).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

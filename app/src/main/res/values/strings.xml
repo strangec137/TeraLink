@@ -316,7 +316,15 @@
     <string name="credits_version_format">Version %s</string>
     <string name="credits_tagline">Phone as a multi-touch screen for your PC.</string>
     <string name="credits_built_by_title">Built by</string>
-    <string name="credits_built_by_placeholder">Credits details pending (credits-preview.html was not found).</string>
+    <string name="credits_built_by_forged">Forged with lightning by</string>
+    <string name="credits_built_by_author">Akagami no Shanks</string>
+    <string name="credits_built_by_country">Bangladesh</string>
+    <string name="credits_built_by_instagram_label">Instagram @akagami_no_shanks.exe</string>
+    <string name="credits_built_by_instagram_url">https://www.instagram.com/akagami_no_shanks.exe</string>
+    <string name="credits_built_by_github_label">GitHub</string>
+    <string name="credits_built_by_github_url">https://github.com/strangec137/JupyterFlash</string>
+    <string name="credits_built_by_bug_btn">Report a Bug / Request a Feature</string>
+    <string name="credits_built_by_bug_hint">DM the captain for bug reports &amp; feature requests</string>
     <string name="credits_moonlight_title">Based on Moonlight (moonlight-stream)</string>
     <string name="credits_moonlight_body">Licensed under GPL-3.0</string>
     <string name="credits_moonlight_link_label">github.com/moonlight-stream/moonlight-android</string>
