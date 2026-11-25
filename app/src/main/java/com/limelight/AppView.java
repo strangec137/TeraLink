@@ -22,7 +22,8 @@ import com.limelight.utils.ShortcutHelper;
 import com.limelight.utils.SpinnerDialog;
 import com.limelight.utils.UiHelper;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.app.Service;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -49,7 +50,7 @@ import android.widget.AdapterView.AdapterContextMenuInfo;
 
 import org.xmlpull.v1.XmlPullParserException;
 
-public class AppView extends Activity implements AdapterFragmentCallbacks {
+public class AppView extends AppCompatActivity implements AdapterFragmentCallbacks {
     private AppGridAdapter appGridAdapter;
     private String uuidString;
     private ShortcutHelper shortcutHelper;
@@ -313,6 +314,60 @@ public class AppView extends Activity implements AdapterFragmentCallbacks {
         TextView label = findViewById(R.id.appListText);
         setTitle(computerName);
         label.setText(computerName);
+
+        findViewById(R.id.app_back_button).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        PreferenceConfiguration prefs = PreferenceConfiguration.readPreferences(this);
+        TextView chipRes = findViewById(R.id.chip_res);
+        TextView chipFps = findViewById(R.id.chip_fps);
+        TextView chipBitrate = findViewById(R.id.chip_bitrate);
+        if (chipRes != null) {
+            chipRes.setText(prefs.height == 2160 ? "4K" : (prefs.height + "p"));
+        }
+        if (chipFps != null) {
+            chipFps.setText(prefs.fps + " FPS");
+        }
+        if (chipBitrate != null) {
+            chipBitrate.setText((prefs.bitrate / 1000) + " Mbps");
+        }
+
+        findViewById(R.id.refresh_apps_btn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (managerBinder != null && computer != null) {
+                    stopComputerUpdates();
+                    startComputerUpdates();
+                }
+            }
+        });
+
+        findViewById(R.id.start_desktop_btn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (appGridAdapter == null || appGridAdapter.getCount() == 0 || computer == null || managerBinder == null) {
+                    Toast.makeText(AppView.this, R.string.app_detail_no_desktop, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                AppObject target = (AppObject) appGridAdapter.getItem(0);
+                for (int i = 0; i < appGridAdapter.getCount(); i++) {
+                    AppObject candidate = (AppObject) appGridAdapter.getItem(i);
+                    if ("Desktop".equalsIgnoreCase(candidate.app.getAppName())) {
+                        target = candidate;
+                        break;
+                    }
+                }
+                if (lastRunningAppId != 0 && lastRunningAppId != target.app.getAppId()) {
+                    ServerHelper.doQuit(AppView.this, computer, target.app, managerBinder, null);
+                } else {
+                    ServerHelper.doStart(AppView.this, target.app, computer, managerBinder);
+                }
+            }
+        });
 
         // Bind to the computer manager service
         bindService(new Intent(this, ComputerManagerService.class), serviceConnection,

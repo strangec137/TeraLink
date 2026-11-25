@@ -354,4 +354,11 @@
     <string name="pair_dialog_title">Pair with %s</string>
     <string name="pair_dialog_subtitle">Enter this PIN in the PC\'s Sunshine page, PIN tab</string>
     <string name="pair_dialog_waiting">Waiting for host confirmation…</string>
+
+    <!-- App List / PC Detail M3 strings -->
+    <string name="app_detail_start_desktop">Start Desktop</string>
+    <string name="app_detail_apps_header">Apps on PC</string>
+    <string name="app_detail_refresh">Refresh</string>
+    <string name="app_detail_status_online">Connected</string>
+    <string name="app_detail_no_desktop">No apps available yet</string>
 </resources>
