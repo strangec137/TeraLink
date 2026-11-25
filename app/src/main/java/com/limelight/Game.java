@@ -94,9 +94,14 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         PerfOverlayListener, UsbDriverService.UsbDriverStateListener, View.OnKeyListener {
     private int lastButtonState = 0;
 
-    // Only 2 touches are supported
+    // Only 2 touches are supported in legacy emulation mode
     private final TouchContext[] touchContextMap = new TouchContext[2];
     private long threeFingerDownTime = 0;
+
+    private static final int MAX_NATIVE_TOUCH_POINTERS = 10;
+    private final android.util.SparseBooleanArray activeNativeTouchPointers = new android.util.SparseBooleanArray();
+    private boolean hostSupportsNativeTouch = true;
+    private boolean loggedTouchMode = false;
 
     private static final int REFERENCE_HORIZ_RES = 1280;
     private static final int REFERENCE_VERT_RES = 720;
@@ -749,6 +754,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         // With Android native pointer capture, capture is lost when focus is lost,
         // so it must be requested again when focus is regained.
         inputCaptureProvider.onWindowFocusChanged(hasFocus);
+
+        if (!hasFocus) {
+            cancelAllNativeTouches();
+        }
     }
 
     private boolean isRefreshRateEqualMatch(float refreshRate) {
@@ -1058,10 +1067,14 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
         // Destroy the capture provider
         inputCaptureProvider.destroy();
+
+        cancelAllNativeTouches();
     }
 
     @Override
     protected void onPause() {
+        cancelAllNativeTouches();
+
         if (isFinishing()) {
             // Stop any further input device notifications before we lose focus (and pointer capture)
             if (controllerHandler != null) {
@@ -1753,29 +1766,81 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 getRotationDegrees(event, pointerIndex)) != MoonBridge.LI_ERR_UNSUPPORTED;
     }
 
+    private boolean isTouchInsideStreamView(View view, MotionEvent event, int pointerIndex) {
+        if (streamView == null || streamView.getWidth() <= 0 || streamView.getHeight() <= 0) {
+            return false;
+        }
+        float x = event.getX(pointerIndex);
+        float y = event.getY(pointerIndex);
+        if (view != streamView) {
+            x -= streamView.getX();
+            y -= streamView.getY();
+        }
+        return x >= 0.0f && x <= streamView.getWidth() && y >= 0.0f && y <= streamView.getHeight();
+    }
+
+    private void cancelAllNativeTouches() {
+        if (conn != null && activeNativeTouchPointers.size() > 0) {
+            conn.sendTouchEvent(MoonBridge.LI_TOUCH_EVENT_CANCEL_ALL, 0,
+                    0, 0, 0, 0, 0,
+                    MoonBridge.LI_ROT_UNKNOWN);
+            activeNativeTouchPointers.clear();
+        }
+    }
+
     private boolean trySendTouchEvent(View view, MotionEvent event) {
         byte eventType = getLiTouchTypeFromEvent(event);
         if (eventType < 0) {
             return false;
         }
 
-        if (event.getActionMasked() == MotionEvent.ACTION_MOVE) {
-            // Move events may impact all active pointers
-            for (int i = 0; i < event.getPointerCount(); i++) {
+        int actionMasked = event.getActionMasked();
+        if (actionMasked == MotionEvent.ACTION_MOVE) {
+            // Move events may impact all active pointers (up to 10)
+            int count = Math.min(event.getPointerCount(), MAX_NATIVE_TOUCH_POINTERS);
+            for (int i = 0; i < count; i++) {
+                int pointerId = event.getPointerId(i);
+                if (!activeNativeTouchPointers.get(pointerId, false)) {
+                    continue;
+                }
                 if (!sendTouchEventForPointer(view, event, eventType, i)) {
                     return false;
                 }
             }
             return true;
         }
-        else if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+        else if (actionMasked == MotionEvent.ACTION_CANCEL) {
             // Cancel impacts all active pointers
+            activeNativeTouchPointers.clear();
             return conn.sendTouchEvent(MoonBridge.LI_TOUCH_EVENT_CANCEL_ALL, 0,
                     0, 0, 0, 0, 0,
                     MoonBridge.LI_ROT_UNKNOWN) != MoonBridge.LI_ERR_UNSUPPORTED;
         }
+        else if (actionMasked == MotionEvent.ACTION_DOWN || actionMasked == MotionEvent.ACTION_POINTER_DOWN) {
+            int actionIndex = event.getActionIndex();
+            int pointerId = event.getPointerId(actionIndex);
+            if (!isTouchInsideStreamView(view, event, actionIndex)) {
+                // Ignore touches in letterboxed/pillarboxed black bars
+                return true;
+            }
+            if (!sendTouchEventForPointer(view, event, eventType, actionIndex)) {
+                return false;
+            }
+            activeNativeTouchPointers.put(pointerId, true);
+            return true;
+        }
+        else if (actionMasked == MotionEvent.ACTION_UP || actionMasked == MotionEvent.ACTION_POINTER_UP) {
+            int actionIndex = event.getActionIndex();
+            int pointerId = event.getPointerId(actionIndex);
+            if (!activeNativeTouchPointers.get(pointerId, false)) {
+                // Pointer started in black bar; ignore its up event
+                return true;
+            }
+            activeNativeTouchPointers.delete(pointerId);
+            return sendTouchEventForPointer(view, event, eventType, actionIndex);
+        }
         else {
-            // Up, Down, and Hover events are specific to the action index
+            // Hover or button-only events
             return sendTouchEventForPointer(view, event, eventType, event.getActionIndex());
         }
     }
@@ -2016,6 +2081,30 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
                 int eventX = (int)(event.getX(actionIndex) + xOffset);
                 int eventY = (int)(event.getY(actionIndex) + yOffset);
+
+                // Native multi-touch passthrough (touchscreen only; mouse/stylus/gamepad unaffected)
+                if ((eventSource & InputDevice.SOURCE_TOUCHSCREEN) == InputDevice.SOURCE_TOUCHSCREEN) {
+                    if (prefConfig.nativeTouch && hostSupportsNativeTouch) {
+                        if (trySendTouchEvent(view, event)) {
+                            if (!loggedTouchMode) {
+                                LimeLog.info("Touch mode: native multi-touch active");
+                                loggedTouchMode = true;
+                            }
+                            return true;
+                        }
+                        if (getLiTouchTypeFromEvent(event) >= 0) {
+                            hostSupportsNativeTouch = false;
+                            activeNativeTouchPointers.clear();
+                            LimeLog.info("Touch mode: fallback to touch emulation (host unsupported)");
+                            loggedTouchMode = true;
+                        }
+                    }
+                    else if (!loggedTouchMode) {
+                        LimeLog.info("Touch mode: fallback to touch emulation (checkbox_native_touch=" +
+                                prefConfig.nativeTouch + ", hostSupportsNativeTouch=" + hostSupportsNativeTouch + ")");
+                        loggedTouchMode = true;
+                    }
+                }
 
                 // Special handling for 3 finger gesture
                 if (event.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN &&
