@@ -1,0 +1,50 @@
+package com.limelight;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.limelight.utils.HelpLauncher;
+
+public class CreditsActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_credits);
+
+        MaterialToolbar toolbar = findViewById(R.id.credits_toolbar);
+        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        TextView versionText = findViewById(R.id.credits_version_text);
+        versionText.setText(getString(R.string.credits_version_format, BuildConfig.VERSION_NAME));
+
+        findViewById(R.id.credits_moonlight_link).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_moonlight_url));
+            }
+        });
+
+        findViewById(R.id.credits_sunshine_link).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_sunshine_url));
+            }
+        });
+
+        findViewById(R.id.credits_license_link).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_license_url));
+            }
+        });
+    }
+}

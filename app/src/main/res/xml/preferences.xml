@@ -289,4 +289,11 @@
             android:summary="@string/summary_privacy_policy"
             url="https://moonlight-stream.org/privacy.html"/>
     </PreferenceCategory-->
+    <PreferenceCategory android:title="@string/category_about"
+        android:key="category_about">
+        <Preference
+            android:key="pref_credits"
+            android:title="@string/title_credits"
+            android:summary="@string/summary_credits" />
+    </PreferenceCategory>
 </PreferenceScreen>
