@@ -3,6 +3,12 @@
 
 # Our code
 -keep class com.limelight.binding.input.evdev.* {*;}
+-keep class com.limelight.PadLinkApplication {*;}
+-keep class com.limelight.CreditsActivity {*;}
+-keep class com.limelight.ui.FloatingKeyboardOverlay {*;}
+-keep class com.limelight.ui.FloatingKeyboardOverlay$* {*;}
+-keep class com.limelight.ui.ThemeHelper {*;}
+-keep class com.limelight.ui.BottomNavHelper {*;}
 
 # Moonlight common
 -keep class com.limelight.nvstream.jni.* {*;}

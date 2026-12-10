@@ -64,5 +64,10 @@ public class CreditsActivity extends AppCompatActivity {
                 HelpLauncher.launchUrl(CreditsActivity.this, getString(R.string.credits_license_url));
             }
         });
+
+        TextView forkRepoText = findViewById(R.id.credits_fork_repo_text);
+        if (forkRepoText != null && getString(R.string.credits_fork_repo_todo).startsWith("TODO")) {
+            forkRepoText.setVisibility(View.GONE);
+        }
     }
 }
