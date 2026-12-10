@@ -26,7 +26,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
+import com.limelight.CreditsActivity;
 import com.limelight.LimeLog;
 import com.limelight.PcView;
 import com.limelight.R;
@@ -40,6 +43,12 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 
 public class StreamSettings extends Activity {
+    public static final String EXTRA_SETTINGS_PAGE = "settings_page";
+    public static final String PAGE_HUB = "hub";
+    public static final String PAGE_VIDEO_AUDIO = "video_audio";
+    public static final String PAGE_CONTROLS = "controls";
+    public static final String PAGE_APP_ADVANCED = "app_advanced";
+
     private PreferenceConfiguration previousPrefs;
     private int previousDisplayPixelCount;
     private String appliedTheme;
@@ -47,13 +56,35 @@ public class StreamSettings extends Activity {
     // HACK for Android 9
     static DisplayCutout displayCutoutP;
 
+    String getSettingsPage() {
+        String page = getIntent() != null ? getIntent().getStringExtra(EXTRA_SETTINGS_PAGE) : null;
+        if (PAGE_VIDEO_AUDIO.equals(page) || PAGE_CONTROLS.equals(page) || PAGE_APP_ADVANCED.equals(page)) {
+            return page;
+        }
+        return PAGE_HUB;
+    }
+
+    boolean isHubMode() {
+        return PAGE_HUB.equals(getSettingsPage());
+    }
+
     void reloadSettings() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             Display.Mode mode = getWindowManager().getDefaultDisplay().getMode();
             previousDisplayPixelCount = mode.getPhysicalWidth() * mode.getPhysicalHeight();
         }
+        PreferenceFragment fragment;
+        if (isHubMode()) {
+            fragment = new HubFragment();
+        } else {
+            SettingsFragment settingsFragment = new SettingsFragment();
+            Bundle args = new Bundle();
+            args.putString(EXTRA_SETTINGS_PAGE, getSettingsPage());
+            settingsFragment.setArguments(args);
+            fragment = settingsFragment;
+        }
         getFragmentManager().beginTransaction().replace(
-                R.id.stream_settings, new SettingsFragment()
+                R.id.stream_settings, fragment
         ).commitAllowingStateLoss();
     }
 
@@ -70,7 +101,42 @@ public class StreamSettings extends Activity {
 
         UiHelper.notifyNewRootView(this);
 
-        BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
+        TextView headerTitle = findViewById(R.id.settings_header_title);
+        ImageButton backButton = findViewById(R.id.settings_back_button);
+        View bottomNavContainer = findViewById(R.id.settings_bottom_nav_container);
+
+        String page = getSettingsPage();
+        if (PAGE_HUB.equals(page)) {
+            if (headerTitle != null) {
+                headerTitle.setText(R.string.settings_hub_title);
+            }
+            if (backButton != null) {
+                backButton.setVisibility(View.GONE);
+            }
+            BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
+        } else {
+            if (headerTitle != null) {
+                if (PAGE_VIDEO_AUDIO.equals(page)) {
+                    headerTitle.setText(R.string.settings_hub_video_audio);
+                } else if (PAGE_CONTROLS.equals(page)) {
+                    headerTitle.setText(R.string.settings_hub_controls);
+                } else {
+                    headerTitle.setText(R.string.settings_hub_app_advanced);
+                }
+            }
+            if (backButton != null) {
+                backButton.setVisibility(View.VISIBLE);
+                backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        onBackPressed();
+                    }
+                });
+            }
+            if (bottomNavContainer != null) {
+                bottomNavContainer.setVisibility(View.GONE);
+            }
+        }
     }
 
     @Override
@@ -80,7 +146,9 @@ public class StreamSettings extends Activity {
             recreate();
             return;
         }
-        BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
+        if (isHubMode()) {
+            BottomNavHelper.setup(this, findViewById(R.id.stream_settings), R.id.nav_settings, null);
+        }
     }
 
     @Override
@@ -714,6 +782,101 @@ public class StreamSettings extends Activity {
                     return true;
                 }
             });
+
+            filterCategoriesForPage(screen);
+        }
+
+        private void filterCategoriesForPage(PreferenceScreen screen) {
+            String page = getArguments() != null ? getArguments().getString(EXTRA_SETTINGS_PAGE) : null;
+            if (page == null && getActivity() instanceof StreamSettings) {
+                page = ((StreamSettings) getActivity()).getSettingsPage();
+            }
+            if (page == null || PAGE_HUB.equals(page)) {
+                return;
+            }
+
+            String[] allCategories = {
+                    "category_basic_settings",
+                    "category_audio_settings",
+                    "category_host_settings",
+                    "category_gamepad_settings",
+                    "category_input_settings",
+                    "category_onscreen_controls",
+                    "category_ui_settings",
+                    "category_advanced_settings",
+                    "category_about"
+            };
+
+            for (String categoryKey : allCategories) {
+                boolean keep;
+                if (PAGE_VIDEO_AUDIO.equals(page)) {
+                    keep = "category_basic_settings".equals(categoryKey)
+                            || "category_audio_settings".equals(categoryKey)
+                            || "category_host_settings".equals(categoryKey);
+                } else if (PAGE_CONTROLS.equals(page)) {
+                    keep = "category_gamepad_settings".equals(categoryKey)
+                            || "category_input_settings".equals(categoryKey)
+                            || "category_onscreen_controls".equals(categoryKey);
+                } else if (PAGE_APP_ADVANCED.equals(page)) {
+                    keep = "category_ui_settings".equals(categoryKey)
+                            || "category_advanced_settings".equals(categoryKey)
+                            || "category_about".equals(categoryKey);
+                } else {
+                    keep = true;
+                }
+
+                if (!keep) {
+                    Preference category = findPreference(categoryKey);
+                    if (category != null) {
+                        screen.removePreference(category);
+                    }
+                }
+            }
+        }
+    }
+
+    public static class HubFragment extends PreferenceFragment {
+        @Override
+        public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+            View view = super.onCreateView(inflater, container, savedInstanceState);
+            UiHelper.applyStatusBarPadding(view);
+            return view;
+        }
+
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            addPreferencesFromResource(R.xml.preferences_hub);
+
+            bindPageClick("hub_video_audio", PAGE_VIDEO_AUDIO);
+            bindPageClick("hub_controls", PAGE_CONTROLS);
+            bindPageClick("hub_app_advanced", PAGE_APP_ADVANCED);
+
+            Preference aboutPref = findPreference("hub_about");
+            if (aboutPref != null) {
+                aboutPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                    @Override
+                    public boolean onPreferenceClick(Preference preference) {
+                        startActivity(new Intent(getActivity(), CreditsActivity.class));
+                        return true;
+                    }
+                });
+            }
+        }
+
+        private void bindPageClick(String key, final String page) {
+            Preference pref = findPreference(key);
+            if (pref != null) {
+                pref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                    @Override
+                    public boolean onPreferenceClick(Preference preference) {
+                        Intent intent = new Intent(getActivity(), StreamSettings.class);
+                        intent.putExtra(EXTRA_SETTINGS_PAGE, page);
+                        startActivity(intent);
+                        return true;
+                    }
+                });
+            }
         }
     }
 }

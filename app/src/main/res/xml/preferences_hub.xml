@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <Preference
+        android:key="hub_video_audio"
+        android:icon="@drawable/ic_m3_cast"
+        android:persistent="false"
+        android:summary="@string/settings_hub_video_audio_summary"
+        android:title="@string/settings_hub_video_audio" />
+
+    <Preference
+        android:key="hub_controls"
+        android:icon="@drawable/ic_m3_bolt"
+        android:persistent="false"
+        android:summary="@string/settings_hub_controls_summary"
+        android:title="@string/settings_hub_controls" />
+
+    <Preference
+        android:key="hub_app_advanced"
+        android:icon="@drawable/ic_m3_settings"
+        android:persistent="false"
+        android:summary="@string/settings_hub_app_advanced_summary"
+        android:title="@string/settings_hub_app_advanced" />
+
+    <Preference
+        android:key="hub_about"
+        android:icon="@drawable/ic_m3_computer"
+        android:persistent="false"
+        android:summary="@string/settings_hub_about_summary"
+        android:title="@string/settings_hub_about" />
+
+</PreferenceScreen>
