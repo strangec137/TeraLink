@@ -1,12 +1,12 @@
-# TerraLink Master Design & Theme Guide (`THEMES_MASTER`)
+# TeraLink Master Design & Theme Guide (`THEMES_MASTER`)
 
-A reusable design reference extracted from TerraLink (`padlink-ui`). Every color value below is copied verbatim from the Android resource XML files.
+A reusable design reference extracted from TeraLink (`padlink-ui`). Every color value below is copied verbatim from the Android resource XML files.
 
 ---
 
 ## 1. Overview
 
-TerraLink ships two Material 3 themes:
+TeraLink ships two Material 3 themes:
 
 1. **Forest Olive** (`olive`, default) — Sage/olive greens on warm off-white (`#F9FAF1`) in light mode and deep forest charcoal (`#0D0F0A`) in dark mode.
 2. **JupyterFlash** (`jupiter`) — Warm cream (`#FBF5EC`) and terracotta orange (`#C8591A`) in light mode, paired with a warm espresso dark mode (`#1A1410`).
@@ -64,9 +64,9 @@ TerraLink ships two Material 3 themes:
 
 ### 2B. JupyterFlash (`values/colors_jupiter.xml` & `values-night/colors_jupiter.xml`) — 35 tokens
 
-> **Note:** The JupyterFlash **Dark** palette was **Invented for TerraLink, not reviewed yet**.
+> **Note:** The JupyterFlash **Dark** palette was **Invented for TeraLink, not reviewed yet**.
 
-| Token | Light | Dark *(Invented for TerraLink, not reviewed yet)* |
+| Token | Light | Dark *(Invented for TeraLink, not reviewed yet)* |
 | --- | --- | --- |
 | `primary` | `#C8591A` | `#FFB68E` |
 | `onPrimary` | `#FFFFFF` | `#562000` |
@@ -108,7 +108,7 @@ TerraLink ships two Material 3 themes:
 | `padlink_successContainer` *(custom, inherited from Forest Olive)* | `#C9EDB2` | `#24421A` |
 | `padlink_onSuccessContainer` *(custom, inherited from Forest Olive)* | `#3C592C` | `#C9EDB2` |
 
-> JupyterFlash has no own success tokens in TerraLink, so it uses the Forest Olive ones. The original JupyterFlash success green `#2E7D4F` is used as `tertiary` instead.
+> JupyterFlash has no own success tokens in TeraLink, so it uses the Forest Olive ones. The original JupyterFlash success green `#2E7D4F` is used as `tertiary` instead.
 
 ---
 

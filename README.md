@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/images/logo.png" width="160" alt="TerraLink logo">
+  <img src="docs/images/logo.png" width="160" alt="TeraLink logo">
 </p>
 
-<h1 align="center">TerraLink</h1>
+<h1 align="center">TeraLink</h1>
 
 <p align="center">Use your phone as a real multi-touch screen for your Windows PC.</p>
 
 ## What it is
 
-TerraLink is a Material 3 fork of Moonlight Android that works with unmodified [Sunshine](https://github.com/LizardByte/Sunshine). It was made to play games like eFootball in BlueStacks using real multi-touch from your phone.
+TeraLink is a Material 3 fork of Moonlight Android that works with unmodified [Sunshine](https://github.com/LizardByte/Sunshine). It was made to play games like eFootball in BlueStacks using real multi-touch from your phone.
 
 ## Features
 
@@ -55,8 +55,8 @@ See [Release Notes 1.1.0](docs/RELEASE_NOTES_1.1.0.md) for file sizes and SHA-25
 
 ## Phone setup
 
-1. Install the TerraLink APK on your phone.
-2. Open TerraLink. Your PC should appear on the **PCs** tab. If it does not, tap **Add PC** and type the PC's IP address.
+1. Install the TeraLink APK on your phone.
+2. Open TeraLink. Your PC should appear on the **PCs** tab. If it does not, tap **Add PC** and type the PC's IP address.
 3. A 4-digit PIN appears on your phone. Enter it in Sunshine's **PIN** tab.
 4. Tap **Start Desktop** (or your game).
 
@@ -71,12 +71,12 @@ See [Release Notes 1.1.0](docs/RELEASE_NOTES_1.1.0.md) for file sizes and SHA-25
 
 | Problem | Fix |
 | --- | --- |
-| Touch acts like a mouse | Turn on **Native Pen/Touch Support** in Sunshine and **Native multi-touch** in TerraLink settings. |
+| Touch acts like a mouse | Turn on **Native Pen/Touch Support** in Sunshine and **Native multi-touch** in TeraLink settings. |
 | Lag or stutter | Use 5 GHz Wi-Fi, connect the PC with a LAN cable, turn off any VPN, and lower resolution or bitrate. |
 | Touch does not work in admin apps | Windows may block touch injection into elevated (Administrator) windows; run the game normally. |
 | Xiaomi `INSTALL_FAILED_USER_RESTRICTED` | Enable **Install via USB** in Developer options. |
 | "Not enough space" during install | Free some storage space and clear app caches. |
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Uninstall the other TerraLink build first (debug and release are separate apps and need separate pairing). |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Uninstall the other TeraLink build first (debug and release are separate apps and need separate pairing). |
 
 ## Build from source
 
@@ -89,8 +89,8 @@ See [Release Notes 1.1.0](docs/RELEASE_NOTES_1.1.0.md) for file sizes and SHA-25
 
 - Based on [Moonlight Android](https://github.com/moonlight-stream/moonlight-android)
 - Works with [Sunshine](https://github.com/LizardByte/Sunshine) by LizardByte
-- TerraLink by Akagami no Shanks
+- TeraLink by Akagami no Shanks
 
 ## License
 
-TerraLink is licensed under **GPL-3.0**, the same as Moonlight. The source code must remain public whenever the APK is shared. See [LICENSE.txt](LICENSE.txt).
+TeraLink is licensed under **GPL-3.0**, the same as Moonlight. The source code must remain public whenever the APK is shared. See [LICENSE.txt](LICENSE.txt).
