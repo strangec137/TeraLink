@@ -2,7 +2,7 @@
 
 You are taking over as **supervisor / prompt-writer** for **TerraLink** (working repo name `padlink`), a GPL-3.0 fork of Moonlight Android.
 
-> **Repo Path Notice:** Repo was originally at `F:\dev\padlink`; now at `F:\Antigravity open\padlink`. The path contains a space, which can break native (`ndkBuild`) builds; moving back to a path without spaces is recommended.
+> **Repo Path:** `F:\dev\padlink` (moved back from `F:\Antigravity open\padlink`; toolchain lives in `F:\dev\padlink\.toolchain`).
 
 ---
 
@@ -72,7 +72,7 @@ Base commit: `b48494cb` (`Version 12.2`), tagged **`baseline-unmodified`**.
 
 ## 4. Folder Structure
 
-- **`F:\Antigravity open\padlink`** (active git repo, branch `padlink-ui`):
+- **`F:\dev\padlink`** (active git repo, branch `padlink-ui`; toolchain lives in `F:\dev\padlink\.toolchain`):
   - `app/src/main/java/com/limelight/`: `PcView.java`, `AppView.java`, `Game.java` (**DO NOT TOUCH** video/audio/decoder/touch/mouse/gamepad), `CreditsActivity.java`, `PadLinkApplication.java`, `HelpActivity.java`, `ShortcutTrampoline.java`
   - `ui/`: `StreamView.java` (**DO NOT TOUCH**), `BottomNavHelper.java`, `FloatingKeyboardOverlay.java`, `ThemeHelper.java`, `AdapterFragment.java`
   - `binding/`: `input/`, `audio/`, `video/`, `crypto/` (**DO NOT TOUCH** decoder/audio/capture)
@@ -203,7 +203,7 @@ RAM-SAFE RULES (PC has 16 GB RAM; keep total build usage under ~6 GB)
 
 ## 13. Risks, Known Issues & Rollback
 
-- **Space in path (`F:\Antigravity open\padlink`):** `ndkBuild` can fail when paths contain spaces; moving back to a spaceless path (e.g. `F:\dev\padlink`) is recommended.
+- **Space in path:** Moved back to `F:\dev\padlink` (no spaces) so `ndkBuild` runs cleanly. Keep `.toolchain/` out of git.
 - **3-finger tap:** When `checkbox_native_touch` is active, 3+ fingers go to the host rather than triggering the system IME (floating keyboard handles typing instead).
 - **Rollback:** `git checkout baseline-unmodified` restores unmodified Moonlight 12.2; `git reset --hard <commit>` rolls back individual stages on `padlink-ui`.
 
@@ -211,4 +211,4 @@ RAM-SAFE RULES (PC has 16 GB RAM; keep total build usage under ~6 GB)
 
 ## 14. First Message for the Next AI to Send
 
-> "I've read `TERRALINK_HANDOFF.md`. We're on branch `padlink-ui` at `F:\Antigravity open\padlink`, and the last completed build is Stage D (`fd136979`). What would you like to test or work on next — phone testing the APK, setting up release signing (Stage E), or moving the repo back to a path without spaces?"
+> "I've read `TERRALINK_HANDOFF.md`. We're on branch `padlink-ui` at `F:\dev\padlink` (local toolchain in `.toolchain`), and the last completed build is Stage D (`fd136979`). What would you like to test or work on next — phone testing the APK, setting up release signing (Stage E), or continuing UI work?"

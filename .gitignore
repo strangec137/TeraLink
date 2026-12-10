@@ -42,3 +42,11 @@ app/.externalNativeBuild/
 
 # NDK stuff
 .cxx/
+
+# Local TerraLink toolchain, secrets, release APKs, and loose logo
+.toolchain/
+keystore.properties
+*.jks
+release/
+build-env.ps1
+TeraLink Earth Anime Compass Logo.png
