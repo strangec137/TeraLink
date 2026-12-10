@@ -1,35 +1,96 @@
-# Moonlight Android
+<p align="center">
+  <img src="docs/images/logo.png" width="160" alt="TerraLink logo">
+</p>
 
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/232a8tadrrn8jv0k/branch/master?svg=true)](https://ci.appveyor.com/project/cgutman/moonlight-android/branch/master)
-[![Translation Status](https://hosted.weblate.org/widgets/moonlight/-/moonlight-android/svg-badge.svg)](https://hosted.weblate.org/projects/moonlight/moonlight-android/)
+<h1 align="center">TerraLink</h1>
 
-[Moonlight for Android](https://moonlight-stream.org) is an open source client for NVIDIA GameStream and [Sunshine](https://github.com/LizardByte/Sunshine).
+<p align="center">Use your phone as a real multi-touch screen for your Windows PC.</p>
 
-Moonlight for Android will allow you to stream your full collection of games from your Windows PC to your Android device,
-whether in your own home or over the internet.
+## What it is
 
-Moonlight also has a [PC client](https://github.com/moonlight-stream/moonlight-qt) and [iOS/tvOS client](https://github.com/moonlight-stream/moonlight-ios).
+TerraLink is a Material 3 fork of Moonlight Android that works with unmodified [Sunshine](https://github.com/LizardByte/Sunshine). It was made to play games like eFootball in BlueStacks using real multi-touch from your phone.
 
-You can follow development on our [Discord server](https://moonlight-stream.org/discord) and help translate Moonlight into your language on [Weblate](https://hosted.weblate.org/projects/moonlight/moonlight-android/).
+## Features
 
-## Downloads
-* [Google Play Store](https://play.google.com/store/apps/details?id=com.limelight)
-* [Amazon App Store](https://www.amazon.com/gp/product/B00JK4MFN2)
-* [F-Droid](https://f-droid.org/packages/com.limelight)
-* [APK](https://github.com/moonlight-stream/moonlight-android/releases)
+- **Native multi-touch**: sends up to 10 real touch fingers to your Windows PC.
+- **Floating PC keyboard**: unfoldable, translucent QWERTY + F-keys keyboard with Shift/Ctrl/Alt/Win, opacity slider, drag, and resize.
+- **Material 3 UI**: modern cards, pairing PIN dialog, and a 3-tab bottom navigation bar (`PCs`, `Apps`, `Settings`).
+- **Two themes**: **Forest olive** (default) and **JupyterFlash**.
+- **Existing input preserved**: physical mouse and gamepad input continue to work normally.
 
-## Building
-* Install Android Studio and the Android NDK
-* Run ‘git submodule update --init --recursive’ from within moonlight-android/
-* In moonlight-android/, create a file called ‘local.properties’. Add an ‘ndk.dir=’ property to the local.properties file and set it equal to your NDK directory.
-* Build the APK using Android Studio or gradle
+## Screenshots
 
-## Authors
+### Phone app
 
-* [Cameron Gutman](https://github.com/cgutman)  
-* [Diego Waxemberg](https://github.com/dwaxemberg)  
-* [Aaron Neyer](https://github.com/Aaronneyer)  
-* [Andrew Hennessy](https://github.com/yetanothername)
+| Pairing PIN | App List | Settings |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/02-pairing-pin.png" width="220" alt="Pairing PIN dialog"> | <img src="docs/screenshots/03-app-list.png" width="220" alt="App list"> | <img src="docs/screenshots/04-settings.png" width="220" alt="Settings"> |
+| **Forest Olive theme** | **JupyterFlash theme** | **Credits** |
+| <img src="docs/screenshots/06-theme-olive.png" width="220" alt="Forest olive theme"> | <img src="docs/screenshots/07-theme-jupiter.png" width="220" alt="JupyterFlash theme"> | <img src="docs/screenshots/08-credits.png" width="220" alt="Credits"> |
 
-Moonlight is the work of students at [Case Western](http://case.edu) and was
-started as a project at [MHacks](http://mhacks.org).
+### Streaming & Sunshine
+
+| Floating Keyboard in Stream | Sunshine Web UI |
+| :---: | :---: |
+| <img src="docs/screenshots/05-stream-keyboard.png" width="420" alt="Floating keyboard during stream"> | <img src="docs/screenshots/10-sunshine-home.png" width="420" alt="Sunshine web UI"> |
+
+## Download
+
+<!-- TODO: GitHub Releases link -->
+
+Pick the APK that matches your phone:
+
+- **`arm64-v8a`**: most modern 64-bit Android phones.
+- **`armeabi-v7a`**: older 32-bit Android phones.
+- **`universal`**: works on both if you are unsure (larger file).
+
+See [Release Notes 1.0.0](docs/RELEASE_NOTES_1.0.0.md) for file sizes and SHA-256 checksums.
+
+## PC setup (Sunshine)
+
+1. Install Sunshine for Windows from https://github.com/LizardByte/Sunshine (see the [Sunshine documentation](https://docs.lizardbyte.dev/projects/sunshine/) for details).
+2. Open `https://localhost:47990` in your browser and create a username and password.
+3. Go to **Configuration > Input**, turn ON **Native Pen/Touch Support**, click **Save**, then **Apply** (Sunshine restarts).
+4. Keep your PC and phone on the same Wi-Fi network (5 GHz is best; connecting the PC with a LAN cable is better).
+
+## Phone setup
+
+1. Install the TerraLink APK on your phone.
+2. Open TerraLink. Your PC should appear on the **PCs** tab. If it does not, tap **Add PC** and type the PC's IP address.
+3. A 4-digit PIN appears on your phone. Enter it in Sunshine's **PIN** tab.
+4. Tap **Start Desktop** (or your game).
+
+## Using it
+
+- **Touch**: touching the stream sends real multi-touch events to your PC.
+- **Floating keyboard**: tap or swipe the handle on the left edge of the screen to open or close it.
+- **Themes**: switch between **Forest olive** and **JupyterFlash** in **Settings > UI Settings > App theme**.
+- **Black bars**: turn on **Stretch video to full-screen** in Settings to remove black bars. When letterboxing is shown, touches on black bars are ignored.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Touch acts like a mouse | Turn on **Native Pen/Touch Support** in Sunshine and **Native multi-touch** in TerraLink settings. |
+| Lag or stutter | Use 5 GHz Wi-Fi, connect the PC with a LAN cable, turn off any VPN, and lower resolution or bitrate. |
+| Touch does not work in admin apps | Windows may block touch injection into elevated (Administrator) windows; run the game normally. |
+| Xiaomi `INSTALL_FAILED_USER_RESTRICTED` | Enable **Install via USB** in Developer options. |
+| "Not enough space" during install | Free some storage space and clear app caches. |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Uninstall the other TerraLink build first (debug and release are separate apps and need separate pairing). |
+
+## Build from source
+
+1. Clone with submodules: `git clone --recursive <repo-url>`
+2. Install JDK 21, Android SDK, and NDK 29.
+3. Build the debug APK: `gradlew assembleNonRootDebug`
+4. Release signing uses a local signing properties file (not stored in this repository).
+
+## Credits
+
+- Based on [Moonlight Android](https://github.com/moonlight-stream/moonlight-android)
+- Works with [Sunshine](https://github.com/LizardByte/Sunshine) by LizardByte
+- TerraLink by Akagami no Shanks
+
+## License
+
+TerraLink is licensed under **GPL-3.0**, the same as Moonlight. The source code must remain public whenever the APK is shared. See [LICENSE.txt](LICENSE.txt).
