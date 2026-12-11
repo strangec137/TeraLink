@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PadLink" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.PadLink" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -61,8 +61,13 @@
         <item name="textAppearanceLabelMedium">@style/TextAppearance.PadLink.LabelMedium</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.PadLink.LabelSmall</item>
 
-        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@color/md_theme_surface</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.PadLink" parent="Base.Theme.PadLink">
+        <item name="android:statusBarColor">@color/md_theme_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.PadLink.StreamBase" parent="Theme.PadLink">
@@ -70,9 +75,12 @@
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.PadLink.Stream" parent="Theme.PadLink.StreamBase" />
+    <style name="Theme.PadLink.Stream" parent="Theme.PadLink.StreamBase">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 
-    <style name="Theme.PadLink.Jupiter" parent="Theme.PadLink">
+    <style name="Base.Theme.PadLink.Jupiter" parent="Base.Theme.PadLink">
         <item name="colorPrimary">@color/jupiter_primary</item>
         <item name="colorOnPrimary">@color/jupiter_onPrimary</item>
         <item name="colorPrimaryContainer">@color/jupiter_primaryContainer</item>
@@ -115,5 +123,10 @@
         <item name="colorOnSurfaceInverse">@color/jupiter_inverseOnSurface</item>
         <item name="colorPrimaryInverse">@color/jupiter_inversePrimary</item>
         <item name="scrimBackground">@color/jupiter_scrim</item>
+    </style>
+
+    <style name="Theme.PadLink.Jupiter" parent="Base.Theme.PadLink.Jupiter">
+        <item name="android:statusBarColor">@color/jupiter_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

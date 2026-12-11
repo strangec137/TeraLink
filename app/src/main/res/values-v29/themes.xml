@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PadLink" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.PadLink" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -67,7 +67,7 @@
         <item name="android:forceDarkAllowed">false</item>
     </style>
 
-    <style name="Theme.PadLink.Jupiter" parent="Theme.PadLink">
+    <style name="Base.Theme.PadLink.Jupiter" parent="Base.Theme.PadLink">
         <item name="colorPrimary">@color/jupiter_primary</item>
         <item name="colorOnPrimary">@color/jupiter_onPrimary</item>
         <item name="colorPrimaryContainer">@color/jupiter_primaryContainer</item>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PadLink" parent="Base.Theme.PadLink">
+        <item name="android:statusBarColor">@color/md_theme_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.PadLink.Stream" parent="Theme.PadLink.StreamBase">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.PadLink.Jupiter" parent="Base.Theme.PadLink.Jupiter">
+        <item name="android:statusBarColor">@color/jupiter_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
