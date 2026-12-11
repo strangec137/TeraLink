@@ -44,7 +44,7 @@ Pick the APK that matches your phone:
 - **`armeabi-v7a`**: older 32-bit Android phones.
 - **`universal`**: works on both if you are unsure (larger file).
 
-See [Release Notes 1.1.0](docs/RELEASE_NOTES_1.1.0.md) for file sizes and SHA-256 checksums.
+See [Release Notes 1.1.1](docs/RELEASE_NOTES_1.1.1.md) for file sizes and SHA-256 checksums.
 
 ## PC setup (Sunshine)
 
