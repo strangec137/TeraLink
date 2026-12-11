@@ -36,7 +36,7 @@ TeraLink is a Material 3 fork of Moonlight Android that works with unmodified [S
 
 ## Download
 
-<!-- TODO: GitHub Releases link -->
+Download the latest APKs from [GitHub Releases](https://github.com/strangec137/TeraLink/releases/latest).
 
 Pick the APK that matches your phone:
 
