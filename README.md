@@ -8,7 +8,7 @@
 
 ## What it is
 
-TeraLink is a Material 3 fork of Moonlight Android that works with unmodified [Sunshine](https://github.com/LizardByte/Sunshine). It was made to play games like eFootball in BlueStacks using real multi-touch from your phone.
+TeraLink is a Material 3 fork of Moonlight Android that works with unmodified [Sunshine](https://github.com/LizardByte/Sunshine). It was made to play games like eFootball in an Android emulator on your PC using real multi-touch from your phone. MuMu Player is the recommended emulator; BlueStacks 5 also works as a second option.
 
 ## Features
 
